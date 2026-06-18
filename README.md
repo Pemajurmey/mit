@@ -81,10 +81,13 @@ The last scenario ties together basically everything introduced before. FullTime
 
 
 Conclusion
+
 Across all fifteen scenarios, the repeating teaching theme is that OOP principles rarely help much on their own; their real value shows up only when you use them with concrete tasks that involve validation, persistence, and behavioral differences across related or even unrelated types (Bloch, 2018). Encapsulation safeguards state, inheritance and interfaces set up structure and contracts, polymorphism gives uniform handling of varied behavior, and exception handling plus file I/O link the whole object model to the unpredictable conditions of the real outside world.
 
 
+
 References
+
 Bloch, J. (2018). Effective Java (3rd ed.). Addison-Wesley.
 Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). Design patterns: Elements of reusable object-oriented software. Addison-Wesley.
 Horstmann, C. S. (2019). Core Java volume I—Fundamentals (11th ed.). Pearson.
