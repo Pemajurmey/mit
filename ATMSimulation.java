@@ -1,47 +1,28 @@
 //pemajurmey
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Scanner;
+class InvalidAgeException extends Exception {
+    public InvalidAgeException(String message) {
+        super(message);
+    }
+}
 
-public class LogFileReader {
-    public static void main(String[] args) {
-        String fileName = "server.log";
-        createSampleLogIfMissing(fileName);
+public class InvalidAgeProtector {
 
-        ArrayList<String> errorLines = new ArrayList<>();
-
-        try (Scanner sc = new Scanner(new File(fileName))) {
-            while (sc.hasNextLine()) {
-                String line = sc.nextLine();
-                if (line.contains("ERROR")) {
-                    errorLines.add(line);
-                }
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("Log file not found: " + e.getMessage());
+    static void checkEligibility(int age) throws InvalidAgeException {
+        if (age < 18) {
+            throw new InvalidAgeException("Age " + age + " is below the voting eligibility limit of 18.");
         }
-
-        System.out.println("Error entries found:");
-        for (String line : errorLines) {
-            System.out.println(line);
-        }
+        System.out.println("Age " + age + " is eligible to vote.");
     }
 
-    private static void createSampleLogIfMissing(String fileName) {
-        File file = new File(fileName);
-        if (!file.exists()) {
-            try (FileWriter fw = new FileWriter(file)) {
-                fw.write("INFO: Server started\n");
-                fw.write("ERROR: Connection timeout\n");
-                fw.write("INFO: Request processed\n");
-                fw.write("ERROR: Null pointer exception in module X\n");
-                fw.write("WARNING: High memory usage\n");
-            } catch (IOException e) {
-                System.out.println("Could not create sample log: " + e.getMessage());
+    public static void main(String[] args) {
+        int[] applicants = {16, 18, 25, 5, 17};
+
+        for (int age : applicants) {
+            try {
+                checkEligibility(age);
+            } catch (InvalidAgeException e) {
+                System.out.println("Registration rejected: " + e.getMessage());
             }
         }
     }
